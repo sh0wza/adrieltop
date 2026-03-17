@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adriel Motion — Motion Design Studio</title>
+  <meta name="description" content="Adriel Motion é um estúdio criativo de motion design que transforma marcas em experiências visuais memoráveis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #999999;
+      --light-gray: #f5f5f5;
+      --red: #e8301b;
+      --sage: #8fada0;
+      --font: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font);
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--white);
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 28px 40px 24px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    header.scrolled { border-color: #ebebeb; }
+
+    .logo-mark {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+    }
+    .logo-mark svg { width: 100%; height: 100%; }
+
+    .header-tagline {
+      flex: 1;
+      font-size: clamp(15px, 1.6vw, 22px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--black);
+      padding-top: 4px;
+      max-width: 680px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+    .header-nav a {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .header-nav a:hover { opacity: 0.5; }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .btn-icon:hover { opacity: 0.5; }
+
+    /* ── HAMBURGER MENU ── */
+    .menu-btn {
+      width: 36px; height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px;
+    }
+    .menu-btn span {
+      display: block;
+      height: 1.5px;
+      background: var(--black);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .menu-btn.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── OVERLAY MENU ── */
+    .overlay-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 0 0 12%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .overlay-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .overlay-nav { list-style: none; }
+    .overlay-nav li { overflow: hidden; }
+    .overlay-nav a {
+      display: block;
+      font-size: clamp(52px, 8vw, 120px);
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      padding: 4px 0;
+      transform: translateY(110%);
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.2s;
+    }
+    .overlay-menu.open .overlay-nav a { transform: translateY(0); }
+    .overlay-nav li:nth-child(1) a { transition-delay: 0.05s; }
+    .overlay-nav li:nth-child(2) a { transition-delay: 0.10s; }
+    .overlay-nav li:nth-child(3) a { transition-delay: 0.15s; }
+    .overlay-nav li:nth-child(4) a { transition-delay: 0.20s; }
+    .overlay-nav li:nth-child(5) a { transition-delay: 0.25s; }
+    .overlay-nav a:hover { opacity: 0.4; }
+
+    .overlay-footer {
+      position: absolute;
+      bottom: 40px; left: 40px; right: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .overlay-copy { font-size: 13px; color: rgba(0,0,0,0.5); }
+    .overlay-socials { display: flex; gap: 32px; }
+    .overlay-socials a {
+      font-size: 13px;
+      color: rgba(0,0,0,0.5);
+      transition: color 0.2s;
+    }
+    .overlay-socials a:hover { color: var(--black); }
+
+    /* ── MAIN CONTENT ── */
+    main { padding-top: 130px; }
+
+    /* ── WORK GRID ── */
+    .work-grid { padding: 0 40px; }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .work-row .work-item:first-child { padding: 0 20px 60px 0; }
+    .work-row .work-item:last-child  { padding: 0 0 60px 20px; }
+
+    .work-row:nth-child(1) .work-item:first-child .work-thumb { aspect-ratio: 4/3; }
+    .work-row:nth-child(1) .work-item:last-child  .work-thumb { aspect-ratio: 4/5; }
+    .work-row:nth-child(2) .work-item:first-child .work-thumb { aspect-ratio: 4/3; }
+    .work-row:nth-child(2) .work-item:last-child  .work-thumb { aspect-ratio: 4/3; }
+    .work-row:nth-child(3) .work-item:first-child .work-thumb { aspect-ratio: 16/9; }
+    .work-row:nth-child(3) .work-item:last-child  .work-thumb { aspect-ratio: 4/5; }
+
+    .work-item { display: block; cursor: pointer; }
+
+    .work-thumb {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .work-thumb .thumb-bg {
+      width: 100%; height: 100%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+      position: absolute; inset: 0;
+    }
+    .work-thumb::after { content: ''; display: block; }
+    .work-item:hover .thumb-bg { transform: scale(1.04); }
+
+    .work-info {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 16px 0 0;
+      gap: 20px;
+    }
+    .work-category {
+      font-size: 14px;
+      color: var(--gray);
+      font-weight: 400;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .work-title {
+      font-size: clamp(14px, 1.4vw, 18px);
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .work-desc {
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      background: #8fada0;
+      padding: 60px 40px;
+      margin-top: 20px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 40px;
+      margin-bottom: 80px;
+    }
+    .contact-city-name {
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .contact-time {
+      font-size: clamp(28px, 4vw, 60px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-addr {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(0,0,0,0.7);
+    }
+    .contact-addr a { color: rgba(0,0,0,0.7); }
+    .contact-addr a:hover { color: var(--black); }
+
+    .contact-newsletter {
+      border-top: 1px solid rgba(0,0,0,0.15);
+      padding-top: 32px;
+    }
+    .contact-newsletter a {
+      font-size: clamp(14px, 1.6vw, 18px);
+      font-weight: 400;
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.2s;
+    }
+    .contact-newsletter a:hover { opacity: 0.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid #ebebeb;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-credit { font-size: 13px; color: var(--gray); }
+    .footer-links { display: flex; gap: 32px; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--black); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 20px; gap: 16px; }
+      .header-tagline { font-size: 14px; }
+      main { padding-top: 110px; }
+      .work-grid { padding: 0 20px; }
+      .work-row { grid-template-columns: 1fr; }
+      .work-row .work-item:first-child,
+      .work-row .work-item:last-child { padding: 0 0 32px 0; }
+      .work-row .work-item .work-thumb { aspect-ratio: 4/3 !important; }
+      .contact-section { padding: 40px 20px; }
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY MENU -->
+  <div class="overlay-menu" id="overlayMenu">
+    <ul class="overlay-nav">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#">Serviços</a></li>
+      <li><a href="#">Reel</a></li>
+    </ul>
+    <div class="overlay-footer">
+      <span class="overlay-copy">© 2025 Adriel Motion</span>
+      <div class="overlay-socials">
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">Vimeo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="mainHeader">
+    <a href="/" class="logo-mark" aria-label="Adriel Motion">
+      <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="52" height="52" rx="5" stroke="#111" stroke-width="2.2"/>
+        <path d="M14 42 L24 14 L28 26 L32 14 L42 42" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <line x1="19" y1="34" x2="37" y2="34" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
+
+    <p class="header-tagline">
+      Adriel Motion é um estúdio criativo de motion design que transforma marcas, histórias e experiências em movimento através da arte, design e tecnologia.
+    </p>
+
+    <nav class="header-nav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <button class="btn-icon" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="work-grid" id="work">
+
+      <!-- Row 1 -->
+      <div class="work-row">
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:4/3">
+            <div class="thumb-bg" style="background:#b5d9a8;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="375" fill="#b5d9a8"/>
+                <circle cx="180" cy="180" r="130" fill="#4a9a6a" opacity="0.55"/>
+                <circle cx="310" cy="200" r="100" fill="#2d6b8c" opacity="0.6"/>
+                <circle cx="240" cy="160" r="60" fill="#f0f0e8" opacity="0.3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Identidade em Movimento</h3>
+              <p class="work-desc">Um sistema visual dinâmico que respira e vive.</p>
+            </div>
+          </div>
+        </a>
+
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:4/5">
+            <div class="thumb-bg" style="background:#1a1a2e;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="625" fill="#1a1a2e"/>
+                <rect x="60" y="60" width="100" height="100" fill="#e8301b" opacity="0.75"/>
+                <rect x="340" y="80" width="80" height="80" fill="#e8301b" opacity="0.4"/>
+                <rect x="280" y="480" width="120" height="120" fill="#e8301b" opacity="0.3"/>
+                <circle cx="250" cy="310" r="120" fill="none" stroke="white" stroke-width="1.5" opacity="0.25"/>
+                <circle cx="250" cy="310" r="60" fill="none" stroke="white" stroke-width="1" opacity="0.15"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Brand Film — Lançamento Global</h3>
+              <p class="work-desc">Storytelling visual para o lançamento de uma nova era.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="work-row">
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:4/3">
+            <div class="thumb-bg" style="background:#f0c8d0;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="375" fill="#f0c8d0"/>
+                <ellipse cx="200" cy="180" rx="170" ry="120" fill="#e8301b" opacity="0.2"/>
+                <ellipse cx="320" cy="220" rx="130" ry="90" fill="#c0306a" opacity="0.2"/>
+                <text x="250" y="200" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="38" fill="#8a1030" opacity="0.35" letter-spacing="-1">MOTION</text>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Campanha Social — Série Animada</h3>
+              <p class="work-desc">Conteúdo animado para engajar audiências digitais.</p>
+            </div>
+          </div>
+        </a>
+
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:4/3">
+            <div class="thumb-bg" style="background:#e8d5b0;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="375" fill="#e8d5b0"/>
+                <ellipse cx="250" cy="188" rx="180" ry="100" fill="#c8a870" opacity="0.45"/>
+                <ellipse cx="250" cy="188" rx="100" ry="50" fill="#a07840" opacity="0.3"/>
+                <ellipse cx="250" cy="188" rx="40" ry="18" fill="#806030" opacity="0.25"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Motion Product — Produto Premium</h3>
+              <p class="work-desc">Visualização elegante e sofisticada de um produto de luxo.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="work-row">
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:16/9">
+            <div class="thumb-bg" style="background:#1c2a4a;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 281" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="281" fill="#1c2a4a"/>
+                <rect x="30" y="30" width="120" height="14" rx="3" fill="#4a80c8" opacity="0.5"/>
+                <rect x="30" y="52" width="200" height="10" rx="3" fill="#4a80c8" opacity="0.3"/>
+                <rect x="30" y="68" width="160" height="10" rx="3" fill="#4a80c8" opacity="0.2"/>
+                <circle cx="380" cy="140" r="80" fill="none" stroke="#4a80c8" stroke-width="2" opacity="0.35"/>
+                <circle cx="380" cy="140" r="50" fill="none" stroke="#4a80c8" stroke-width="1" opacity="0.2"/>
+                <circle cx="380" cy="140" r="20" fill="#4a80c8" opacity="0.2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Explainer — Tecnologia Financeira</h3>
+              <p class="work-desc">Tornando o complexo simples e memorável.</p>
+            </div>
+          </div>
+        </a>
+
+        <a class="work-item" href="#">
+          <div class="work-thumb" style="aspect-ratio:4/5">
+            <div class="thumb-bg" style="background:#2d1b4a;">
+              <svg style="width:100%;height:100%" viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="625" fill="#2d1b4a"/>
+                <polygon points="250,60 460,580 40,580" fill="none" stroke="#a855f7" stroke-width="2.5" opacity="0.45"/>
+                <polygon points="250,140 400,540 100,540" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.25"/>
+                <polygon points="250,220 340,500 160,500" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.15"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-category">Work</span>
+            <div>
+              <h3 class="work-title">Opening Title — Série Documental</h3>
+              <p class="work-desc">A abertura que define o tom de toda a narrativa.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-section" id="contact">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-city-name">Recife→</div>
+          <div class="contact-time" id="time-recife">--:--:--</div>
+          <div class="contact-addr">
+            Pernambuco, Brasil<br><br>
+            <a href="mailto:oi@adriel.top">oi@adriel.top</a><br>
+            +55 81 9 9999-9999
+          </div>
+        </div>
+        <div>
+          <div class="contact-city-name">SP→</div>
+          <div class="contact-time" id="time-sp">--:--:--</div>
+          <div class="contact-addr">
+            São Paulo, Brasil<br><br>
+            <a href="mailto:sp@adriel.top">sp@adriel.top</a>
+          </div>
+        </div>
+        <div>
+          <div class="contact-city-name">NYC→</div>
+          <div class="contact-time" id="time-nyc">--:--:--</div>
+          <div class="contact-addr">
+            New York, USA<br><br>
+            <a href="mailto:us@adriel.top">us@adriel.top</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-newsletter">
+        <a href="#">Assine nossa newsletter — sem spam, só conteúdo.</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-credit">© 2025 Adriel Motion</span>
+    <div class="footer-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Instagram</a>
+      <a href="#">Vimeo</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    // Menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const overlay = document.getElementById('overlayMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      overlay.classList.toggle('open');
+      document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+    });
+    overlay.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menuBtn.classList.remove('active');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Sticky header border
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Live clocks
+    function fmt(tz) {
+      return new Date().toLocaleTimeString('pt-BR', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+    }
+    function updateClocks() {
+      document.getElementById('time-recife').textContent = fmt('America/Recife');
+      document.getElementById('time-sp').textContent     = fmt('America/Sao_Paulo');
+      document.getElementById('time-nyc').textContent    = fmt('America/New_York');
+    }
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.work-item').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = `opacity 0.75s ${i * 0.08}s ease, transform 0.75s ${i * 0.08}s ease`;
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
